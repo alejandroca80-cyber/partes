@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Partes Perforalia</title>
+<meta name="theme-color" content="#0b6fa8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Partes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#fff}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#0b6fa8;z-index:2;transition:opacity .3s}
+#splash img{width:120px;height:120px}#splash b{font-size:20px}
+#inst{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;background:#0b6fa8;color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:none}
+#inst p{margin:0 0 10px;font-size:15px;line-height:1.35}#inst .b{display:flex;gap:8px}
+#inst button{flex:1;min-height:46px;border:0;border-radius:10px;font:700 16px system-ui,sans-serif}
+#ok{background:#fff;color:#0b6fa8}#no{background:rgba(255,255,255,.18);color:#fff;flex:none!important;padding:0 16px}
+</style></head><body>
+<div id="splash"><img src="icon-192.png" alt=""><b>Partes Perforalia</b><span style="color:#667">Cargando…</span></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbwk12cPUrqEaEuycT4Q92Lyui2_S5CtTeVEg5nYnpdl-iZBEznFaq36UhBBKwpmVB7S9w/exec?app=1" allow="clipboard-write" title="Partes de trabajo"></iframe>
+<div id="inst"><p id="it"></p><div class="b"><button id="ok">Instalar</button><button id="no">Ahora no</button></div></div>
+<script>
+const sp=document.getElementById('splash'),fr=document.getElementById('app');
+fr.addEventListener('load',()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),350)});setTimeout(()=>{if(sp.isConnected){sp.style.opacity=0;setTimeout(()=>sp.remove(),350)}},12000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+const box=document.getElementById('inst'),it=document.getElementById('it'),ok=document.getElementById('ok');
+let nunca=false;try{nunca=sessionStorage.getItem('noinst')==='1'}catch(e){}
+document.getElementById('no').onclick=()=>{box.style.display='none';try{sessionStorage.setItem('noinst','1')}catch(e){}};
+let dp=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(st||nunca)return;it.innerHTML='<b>Instala la app de Partes</b><br>Tendrás el icono de Perforalia en el móvil y se abrirá a pantalla completa.';ok.style.display='';box.style.display='block'});
+ok.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice.catch(()=>{});dp=null;box.style.display='none'};
+addEventListener('appinstalled',()=>{box.style.display='none'});
+if(ios&&!st&&!nunca){it.innerHTML='<b>Instala la app de Partes</b><br>Toca <b>Compartir</b> (cuadrado con flecha) y luego <b>Añadir a pantalla de inicio</b>.';ok.style.display='none';box.style.display='block'}
+</script></body></html>
