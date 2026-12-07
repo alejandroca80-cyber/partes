@@ -24,6 +24,7 @@ let DID='';try{DID=localStorage.getItem('pt_dev')||'';if(!DID){DID='m'+Date.now(
 document.getElementById('app').src=EXEC+'?app=1'+(DID?'&dev='+encodeURIComponent(DID):'');
 const sp=document.getElementById('splash'),fr=document.getElementById('app');
 fr.addEventListener('load',()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),350)});setTimeout(()=>{if(sp.isConnected){sp.style.opacity=0;setTimeout(()=>sp.remove(),350)}},12000);
+addEventListener('message',e=>{if(!e.data||e.data.pt!=='reload'||!/\.googleusercontent\.com$|script\.google\.com$/.test(new URL(e.origin).hostname))return;try{e.source.postMessage({pt:'ack'},'*')}catch(x){}setTimeout(()=>{fr.src=EXEC+'?app=1'+(DID?'&dev='+encodeURIComponent(DID):'')+'&t='+Date.now()},300)});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
 const box=document.getElementById('inst'),it=document.getElementById('it'),ok=document.getElementById('ok');
