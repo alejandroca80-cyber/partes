@@ -16,9 +16,12 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(sa
 #ok{background:#fff;color:#0b6fa8}#no{background:rgba(255,255,255,.18);color:#fff;flex:none!important;padding:0 16px}
 </style></head><body>
 <div id="splash"><img src="icon-192.png" alt=""><b>Partes Perforalia</b><span style="color:#667">Cargando…</span></div>
-<iframe id="app" src="https://script.google.com/macros/s/AKfycbwk12cPUrqEaEuycT4Q92Lyui2_S5CtTeVEg5nYnpdl-iZBEznFaq36UhBBKwpmVB7S9w/exec?app=1" allow="clipboard-write" title="Partes de trabajo"></iframe>
+<iframe id="app" allow="clipboard-write" title="Partes de trabajo"></iframe>
 <div id="inst"><p id="it"></p><div class="b"><button id="ok">Instalar</button><button id="no">Ahora no</button></div></div>
 <script>
+const EXEC='https://script.google.com/macros/s/AKfycbwk12cPUrqEaEuycT4Q92Lyui2_S5CtTeVEg5nYnpdl-iZBEznFaq36UhBBKwpmVB7S9w/exec';
+let DID='';try{DID=localStorage.getItem('pt_dev')||'';if(!DID){DID='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('pt_dev',DID)}}catch(e){}
+document.getElementById('app').src=EXEC+'?app=1'+(DID?'&dev='+encodeURIComponent(DID):'');
 const sp=document.getElementById('splash'),fr=document.getElementById('app');
 fr.addEventListener('load',()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),350)});setTimeout(()=>{if(sp.isConnected){sp.style.opacity=0;setTimeout(()=>sp.remove(),350)}},12000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
